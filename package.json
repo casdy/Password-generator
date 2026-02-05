@@ -1,0 +1,19 @@
+{
+  "name": "cyber-terminal-password-generator",
+  "version": "1.0.0",
+  "description": "A secure, cyber-terminal styled password generator.",
+  "scripts": {
+    "start": "python -m http.server"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "keywords": [
+    "password",
+    "generator",
+    "cyber",
+    "terminal"
+  ],
+  "author": "User",
+  "license": "ISC"
+}
