@@ -1,179 +1,352 @@
-/* Add a background color to the body */
-
-
-/* Add a fade-in animation to the website when it loads */
+:root {
+    --bg-color: #0D0D0D;
+    --term-green: #00FF41;
+    --term-dim: #008F11;
+    --term-amber: #FFB000;
+    --term-glow: 0 0 10px rgba(0, 255, 65, 0.5), 0 0 2px rgba(0, 255, 65, 0.3);
+    --font-stack: 'JetBrains Mono', monospace;
+}
 
 body {
-    background-color: rgb(158, 158, 179);
-    /* sets the background color to navy */
-    ;
-    animation: fadein 1s;
+    background-color: var(--bg-color);
+    color: var(--term-green);
+    font-family: var(--font-stack);
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    text-shadow: var(--term-glow);
 }
 
-
-/* Add a hover animation to the buttons */
-
-button {
-    animation: hover-animation 0.5s;
+/* CRT Overlay Effects */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+            rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg,
+            rgba(255, 0, 0, 0.06),
+            rgba(0, 255, 0, 0.02),
+            rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+    z-index: 10;
 }
 
-
-/* Change the color of the button on hover */
-
-button:hover {
-    background-color: #181269ab;
-    color: white;
+.scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 10;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 255, 65, 0.1) 50%, rgba(0, 0, 0, 0) 100%);
+    opacity: 0.1;
+    position: absolute;
+    bottom: 100%;
+    animation: scanline 10s linear infinite;
+    pointer-events: none;
 }
 
+@keyframes scanline {
+    0% {
+        bottom: 100%;
+    }
 
-/* Change the color of the button on click */
-
-button:active {
-    background-color: #e7eb18;
+    100% {
+        bottom: -100px;
+    }
 }
 
+/* Terminal Container */
+.terminal-container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
 
-/* Fade-in animation keyframes */
+/* Boot Sequence */
+.boot-log {
+    white-space: pre-wrap;
+    line-height: 1.5;
+    color: var(--term-dim);
+}
 
-@keyframes fadein {
-    from {
+.boot-line {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Main Interface */
+.hidden {
+    display: none;
+}
+
+.interface {
+    border: 1px solid var(--term-dim);
+    padding: 20px;
+    background: rgba(0, 20, 0, 0.2);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.prompt {
+    color: var(--term-amber);
+}
+
+.blink {
+    animation: blinker 1s step-end infinite;
+}
+
+@keyframes blinker {
+    50% {
         opacity: 0;
     }
-    to {
-        opacity: 1;
-    }
 }
 
-
-/* Hover animation keyframes */
-
-@keyframes hover-animation {
-    from {
-        transform: scale(1);
-    }
-    to {
-        transform: scale(1.1);
-    }
+.divider {
+    color: var(--term-dim);
+    margin: 10px 0;
+    opacity: 0.7;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
-
-/* Center the container and set a max-width */
-
-.container {
-    max-width: 700px;
-    margin: 0 auto;
-    position: relative;
+.divider-dashed {
+    color: var(--term-dim);
+    margin: 10px 0;
+    border-bottom: 1px dashed var(--term-dim);
+    height: 1px;
+    color: transparent;
+    /* hide text, just use border */
 }
 
+/* Controls */
+.config-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
 
-/* Style the form elements */
+.config-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-form label {
-    font-size: 1.2em;
+.label {
+    color: var(--term-green);
     font-weight: bold;
-    margin-right: 10px;
-    display: contents;
-    margin-bottom: 10px;
 }
 
-form input,
-form select {
-    font-size: 1.2em;
-    padding: -5px;
-    border-radius: 5px;
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.adjust-btn {
+    background: transparent;
     border: none;
-    margin-bottom: 20px;
-}
-
-form input[type="number"] {
-    width: 80px;
-}
-
-form button {
-    background-color: rgb(46, 43, 43);
-    color: #665656;
-    font-size: 1.2em;
-    padding: 10px 20px;
-    border-radius: 5px;
-    border: none;
+    color: var(--term-green);
+    font-family: var(--font-stack);
+    font-size: 1.2rem;
     cursor: pointer;
+    text-shadow: var(--term-glow);
+}
+
+.adjust-btn:hover {
+    color: #fff;
+    text-shadow: 0 0 8px #fff;
+}
+
+input[type="number"] {
+    background: transparent;
+    border: none;
+    color: var(--term-green);
+    font-family: var(--font-stack);
+    font-size: 1.2rem;
+    width: 50px;
+    text-align: center;
+    -moz-appearance: textfield;
+}
+
+/* Select Styling */
+select {
+    background: #000;
+    color: var(--term-green);
+    border: 1px solid var(--term-dim);
+    padding: 5px;
+    font-family: var(--font-stack);
+    font-size: 1rem;
+    outline: none;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+select:hover {
+    border-color: var(--term-green);
+}
+
+/* Checkbox Styling */
+.checkbox-display {
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.checkbox-display:hover {
+    color: #fff;
+}
+
+
+/* Output Panel */
+.output-panel {
     margin-top: 20px;
 }
 
-
-/* Style the password container */
-
-.password-container {
-    background-color: #665656;
-    border-radius: 5px;
-    border: none;
-    padding-left: -20px;
-}
-
-
-/* Style the password display and copy button */
-
-#password-display {
-    width: 40%;
-    padding: 10px;
-    font-size: 1.2em;
-    border: none;
-    background-color: rgb(158, 158, 179);
-    /* sets the background color to navy */
-    border-radius: 5px;
-    border: none;
-}
-
-button {
-    background-color: rgb(46, 43, 43);
-    color: white;
-    font-size: 1.2em;
-    padding: 10px 85px;
-    border: none;
-    border-radius: px;
+.execute-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--term-green);
+    color: var(--term-green);
+    font-family: var(--font-stack);
+    font-size: 1.1rem;
+    padding: 15px;
+    text-align: left;
     cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.2s;
+    text-shadow: var(--term-glow);
+}
+
+.execute-btn:hover {
+    background: var(--term-green);
+    color: #000;
+    box-shadow: 0 0 15px var(--term-green);
+    text-shadow: none;
+}
+
+.result-display {
+    min-height: 60px;
+    padding: 10px;
+    border-left: 2px solid var(--term-amber);
+    background: rgba(255, 176, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.password-text {
+    font-size: 1.4rem;
+    word-break: break-all;
+    margin-top: 5px;
+    color: #fff;
+    text-shadow: 0 0 5px #fff;
+}
+
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 20px;
+    background: var(--term-green);
+    animation: blinker 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.text-btn {
+    background: transparent;
+    border: none;
+    color: var(--term-dim);
+    font-family: var(--font-stack);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.text-btn:hover {
+    color: var(--term-green);
+    text-decoration: underline;
+}
+
+.feedback {
+    color: var(--term-amber);
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.feedback.visible {
+    opacity: 1;
+}
+
+/* Animations */
+@keyframes flicker {
+    0% {
+        opacity: 0.9;
+    }
+
+    5% {
+        opacity: 0.8;
+    }
+
+    10% {
+        opacity: 0.95;
+    }
+
+    15% {
+        opacity: 0.7;
+    }
+
+    20% {
+        opacity: 0.9;
+    }
+
+    50% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0.9;
+    }
 }
 
 body {
-    background-color: rgb(46, 43, 43);
-    /* sets the background color to navy */
-    display: flex;
-    /* centers the element horizontally and vertically */
-    align-items: center;
-    /* centers the element vertically */
-    justify-content: center;
-    /* centers the element horizontally */
-    min-height: 100vh;
-    /* sets the minimum height to the full viewport height */
-    margin: 0;
-    /* removes the default margin */
-    border: none;
+    animation: flicker 4s infinite;
 }
 
-.box {
-    background-color: #91aa22;
-    /* sets the background color of the box */
-    padding: 20px;
-    /* adds padding to the box */
-    border: solid 2px black;
-    /* adds a border to the box */
-    border-radius: 10px;
-    width: 80%;
-    /* sets the width of the box */
-    max-width: 400px;
-    /* limits the maximum width of the box */
-    text-align: center;
-    /* centers the text in the box */
-    box-shadow: 0px 0px 10px 0px rgba(5, 4, 15, 0.95);
-    /* this adds the shadow effect */
-    animation: bouncing 0.5s ease-in-out infinite alternate;
-}
-
-@keyframes bouncing {
-    from {
-        transform: translateY(0);
+/* Responsive */
+@media (max-width: 500px) {
+    .execute-btn {
+        font-size: 0.9rem;
     }
-    to {
-        transform: translateY(-0.2rem);
+
+    .password-text {
+        font-size: 1.1rem;
+    }
+
+    .interface {
+        padding: 10px;
+        border: none;
+    }
+
+    .divider {
+        font-size: 0.8rem;
     }
 }
